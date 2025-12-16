@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book Inventory // Terminal Edition</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="canvas">
+      <h1>Book Inventory</h1>
+      <p>
+        A low-latency index of the stories that keep this engineer human. Tune the stack, tune the shelf.
+      </p>
+      <div class="meta">sync complete</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Category</th>
+            <th>Status</th>
+            <th>Rate</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="read">
+            <td data-label="Title">Clean Code</td>
+            <td data-label="Author">Robert C. Martin</td>
+            <td data-label="Category">Craft</td>
+            <td data-label="Status"><span class="status">Read</span></td>
+            <td data-label="Rate">
+              <span class="rate three">
+                <span></span><span></span><span></span>
+              </span>
+            </td>
+          </tr>
+          <tr class="in-progress">
+            <td data-label="Title">Tomorrow, and Tomorrow, and Tomorrow</td>
+            <td data-label="Author">Gabrielle Zevin</td>
+            <td data-label="Category">Fiction</td>
+            <td data-label="Status"><span class="status">In Progress</span></td>
+            <td data-label="Rate">
+              <span class="rate">
+                <span></span><span></span><span></span>
+              </span>
+            </td>
+          </tr>
+          <tr class="read">
+            <td data-label="Title">The Pragmatic Programmer</td>
+            <td data-label="Author">Andrew Hunt &amp; David Thomas</td>
+            <td data-label="Category">Craft</td>
+            <td data-label="Status"><span class="status">Read</span></td>
+            <td data-label="Rate">
+              <span class="rate two">
+                <span></span><span></span><span></span>
+              </span>
+            </td>
+          </tr>
+          <tr class="to-read">
+            <td data-label="Title">Why We Sleep</td>
+            <td data-label="Author">Matthew Walker</td>
+            <td data-label="Category">Science</td>
+            <td data-label="Status"><span class="status">To Read</span></td>
+            <td data-label="Rate">
+              <span class="rate">
+                <span></span><span></span><span></span>
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </main>
+  </body>
+</html>

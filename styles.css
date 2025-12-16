@@ -1,0 +1,212 @@
+:root {
+  color-scheme: dark;
+  --grid: rgba(255, 255, 255, 0.05);
+  --cyber: #64f4ac;
+  --muted: #6b7280;
+  --ink: #e2e8f0;
+  --accent: #14b8a6;
+  font-family: "JetBrains Mono", "SFMono-Regular", "Menlo", "Courier New", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 3rem 1rem;
+  background: #050709 radial-gradient(circle at top, rgba(20, 184, 166, 0.15), transparent 55%);
+  color: var(--ink);
+  display: flex;
+  justify-content: center;
+}
+
+.canvas {
+  max-width: 960px;
+  width: min(100%, 960px);
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  border-radius: 1rem;
+  background:
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+    linear-gradient(180deg, var(--grid) 1px, transparent 1px);
+  background-size: 36px 36px;
+  padding: 2.5rem;
+  box-shadow: 0 25px 60px rgba(15, 23, 42, 0.85);
+}
+
+h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  letter-spacing: 0.08em;
+}
+
+p {
+  margin: 0 0 2rem;
+  color: var(--muted);
+  max-width: 40ch;
+  line-height: 1.6;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+thead th {
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  padding: 0.85rem;
+  text-align: left;
+  color: var(--muted);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.4);
+}
+
+tbody tr {
+  border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+}
+
+tbody tr:last-child {
+  border-bottom: none;
+}
+
+td {
+  padding: 0.9rem 0.85rem;
+  font-size: 0.95rem;
+  vertical-align: middle;
+}
+
+span {
+  display: inline-block;
+}
+
+/* Attribute-based gradient stripes */
+tr[class="read"] {
+  background-image: linear-gradient(90deg, rgba(100, 244, 172, 0.05), transparent);
+}
+
+tr[class="to-read"] {
+  background-image: linear-gradient(90deg, rgba(248, 250, 252, 0.03), transparent);
+}
+
+tr[class="in-progress"] {
+  background-image: linear-gradient(90deg, rgba(248, 113, 113, 0.04), transparent);
+}
+
+/* Status chip styling */
+tr[class="to-read"] span[class="status"] {
+  border: 1px dashed rgba(148, 163, 184, 0.6);
+  background-image: linear-gradient(120deg, rgba(99, 102, 241, 0.15), transparent);
+  color: #cbd5f5;
+}
+
+tr[class="read"] span[class="status"] {
+  border: 1px solid rgba(34, 197, 94, 0.6);
+  background-image: linear-gradient(120deg, rgba(34, 197, 94, 0.18), transparent);
+  color: #bbf7d0;
+}
+
+tr[class="in-progress"] span[class="status"] {
+  border: 1px solid rgba(251, 191, 36, 0.5);
+  background-image: linear-gradient(120deg, rgba(251, 191, 36, 0.25), transparent);
+  color: #fcd34d;
+}
+
+span[class="status"],
+span[class^="rate"] {
+  height: 2rem;
+  padding: 0 0.75rem;
+  width: auto;
+  line-height: 2rem;
+  text-align: center;
+}
+
+span[class^="rate"] {
+  padding: 0;
+}
+
+span[class^="rate"] > span {
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 50%;
+  margin: 0 0.35rem 0 0;
+  height: 0.6rem;
+  width: 0.6rem;
+  background-color: transparent;
+}
+
+span[class^="rate"] > span:last-child {
+  margin-right: 0;
+}
+
+span[class~="one"] span:first-child {
+  background-image: linear-gradient(90deg, var(--cyber), #2dd4bf);
+}
+
+span[class~="two"] span:nth-child(-n + 2) {
+  background-image: linear-gradient(90deg, #f472b6, #fb7185);
+}
+
+span[class~="three"] span {
+  background-image: linear-gradient(90deg, #fde047, #f97316);
+}
+
+span[class^="rate"],
+span[class^="rate"] > span {
+  vertical-align: middle;
+}
+
+.meta {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+}
+
+.meta::before {
+  content: "0xBOOK";
+  color: var(--cyber);
+}
+
+@media (max-width: 640px) {
+  table,
+  thead,
+  tbody,
+  th,
+  td,
+  tr {
+    display: block;
+  }
+
+  thead {
+    display: none;
+  }
+
+  tbody tr {
+    margin-bottom: 1.2rem;
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    border-radius: 0.75rem;
+    padding: 0.8rem;
+  }
+
+  td {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.4rem 0;
+  }
+
+  td::before {
+    content: attr(data-label);
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.12em;
+  }
+}
